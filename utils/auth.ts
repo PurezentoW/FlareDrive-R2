@@ -16,12 +16,12 @@ function matchesAllowList(targetPath, allowList) {
 function getAllowListForRequest(context) {
   const headers = new Headers(context.request.headers);
   const authorization = headers.get("Authorization");
-  if (authorization && authorization.startsWith("Basic ")) {
-    const account = atob(authorization.split("Basic ")[1]);
-    if (account && context.env[account]) {
-      return parseAllowList(context.env[account]);
-    }
+if (authorization && authorization.startsWith("Basic ")) {
+  const account = atob(authorization.split("Basic ")[1]);
+  if (account && account === context.env["ADMIN_ACCOUNT"]) {
+    return parseAllowList(context.env["ADMIN_PERMISSION"] || "*");
   }
+}
   if (context.env["GUEST"]) {
     return parseAllowList(context.env["GUEST"]);
   }
